@@ -1,0 +1,172 @@
+{
+  "items": [
+    {
+      "key": "birth",
+      "title": "出生纪念",
+      "category": "growth",
+      "icon": "👶",
+      "tags": ["出生", "纪念"],
+      "fields": [
+        { "key": "birth_info", "label": "宝宝的出生日期、时间和体重", "type": "text" },
+        { "key": "first_feeling", "label": "第一次抱到宝宝时的心情", "type": "textarea" }
+      ],
+      "contentTemplate": "欢迎你，我们的小天使！\n{birth_info}\n{first_feeling}"
+    },
+    {
+      "key": "full_moon",
+      "title": "满月啦",
+      "category": "growth",
+      "icon": "🌕",
+      "tags": ["满月"],
+      "fields": [
+        { "key": "one_month_change", "label": "这一个月宝宝最大的变化", "type": "textarea" },
+        { "key": "full_moon_wish", "label": "想对宝宝说的满月祝福", "type": "text" }
+      ],
+      "contentTemplate": "宝宝今天满月啦！\n这一个月的变化：{one_month_change}\n{full_moon_wish}"
+    },
+    {
+      "key": "hundred_days",
+      "title": "百天纪念",
+      "category": "growth",
+      "icon": "🎉",
+      "tags": ["百天"],
+      "fields": [
+        { "key": "hundred_days_record", "label": "百天这一天想记录的事", "type": "textarea" },
+        { "key": "hundred_days_wish", "label": "给宝宝的百天祝福", "type": "text" }
+      ],
+      "contentTemplate": "百日快乐，健康长大！\n{hundred_days_record}\n{hundred_days_wish}"
+    },
+    {
+      "key": "birthday",
+      "title": "生日快乐",
+      "category": "growth",
+      "icon": "🎂",
+      "tags": ["生日"],
+      "fields": [
+        { "key": "age_label", "label": "这是宝宝的第几个生日", "type": "text" },
+        { "key": "wish", "label": "想对宝宝说的祝福", "type": "textarea" }
+      ],
+      "contentTemplate": "今天是{age_label}的生日！\n{wish}"
+    },
+    {
+      "key": "first_roll",
+      "title": "第一次翻身",
+      "category": "first_time",
+      "icon": "🔄",
+      "tags": ["第一次", "翻身"],
+      "fields": [
+        { "key": "roll_scene", "label": "宝宝翻身那一刻的场景", "type": "textarea" },
+        { "key": "roll_mood", "label": "当时全家的反应", "type": "text" }
+      ],
+      "contentTemplate": "宝宝第一次自己翻身成功啦！\n{roll_scene}\n{roll_mood}"
+    },
+    {
+      "key": "first_sit",
+      "title": "第一次独坐",
+      "category": "first_time",
+      "icon": "🧸",
+      "tags": ["第一次", "独坐"],
+      "fields": [
+        { "key": "sit_age", "label": "当时宝宝几个月", "type": "text" },
+        { "key": "sit_scene", "label": "第一次独坐时的小模样", "type": "textarea" }
+      ],
+      "contentTemplate": "宝宝第一次独坐成功！\n当时{sit_age}，{sit_scene}"
+    },
+    {
+      "key": "first_tooth",
+      "title": "第一颗牙",
+      "category": "health",
+      "icon": "🦷",
+      "tags": ["第一次", "出牙"],
+      "fields": [
+        { "key": "tooth_date", "label": "小牙冒出来的日期", "type": "text" },
+        { "key": "tooth_signs", "label": "出牙期的小表现", "type": "textarea" }
+      ],
+      "contentTemplate": "第一颗小乳牙冒出来啦！\n日期：{tooth_date}\n{tooth_signs}"
+    },
+    {
+      "key": "first_walk",
+      "title": "第一次走路",
+      "category": "first_time",
+      "icon": "👣",
+      "tags": ["第一次", "走路"],
+      "fields": [
+        { "key": "walk_scene", "label": "迈出第一步的瞬间", "type": "textarea" },
+        { "key": "walk_to", "label": "宝宝摇摇晃晃走向了谁", "type": "text" }
+      ],
+      "contentTemplate": "宝宝会自己走路啦！\n{walk_scene}\n摇摇晃晃地走向了{walk_to}，这是走向独立的第一步。"
+    },
+    {
+      "key": "first_word",
+      "title": "第一句话",
+      "category": "first_time",
+      "icon": "💬",
+      "tags": ["第一次", "说话"],
+      "fields": [
+        { "key": "first_word", "label": "宝宝说的第一个词或第一句话", "type": "text" },
+        { "key": "word_context", "label": "是在什么场景下说的", "type": "textarea" }
+      ],
+      "contentTemplate": "宝宝开口说话啦！\n第一个词是：{first_word}\n{word_context}"
+    },
+    {
+      "key": "first_kindergarten",
+      "title": "第一天上幼儿园",
+      "category": "first_time",
+      "icon": "🏫",
+      "tags": ["第一次", "幼儿园"],
+      "fields": [
+        { "key": "kg_day", "label": "入园第一天的表现", "type": "text" },
+        { "key": "kg_feeling", "label": "爸爸妈妈的感想", "type": "textarea" }
+      ],
+      "contentTemplate": "宝宝第一天上幼儿园！\n{kg_day}\n{kg_feeling}"
+    },
+    {
+      "key": "first_trip",
+      "title": "第一次旅行",
+      "category": "travel",
+      "icon": "🧳",
+      "tags": ["第一次", "旅行"],
+      "fields": [
+        { "key": "trip_place", "label": "去了哪里", "type": "text" },
+        { "key": "trip_fun", "label": "旅途中最有趣的事", "type": "textarea" }
+      ],
+      "contentTemplate": "宝宝的第一次旅行出发啦！\n目的地：{trip_place}\n{trip_fun}"
+    },
+    {
+      "key": "new_year",
+      "title": "过年啦",
+      "category": "other",
+      "icon": "🧧",
+      "tags": ["过年", "节日"],
+      "fields": [
+        { "key": "new_year_scene", "label": "这个年最难忘的瞬间", "type": "textarea" },
+        { "key": "new_year_wish", "label": "新的一年对宝宝的期待", "type": "text" }
+      ],
+      "contentTemplate": "过年啦，宝宝又长大一岁！\n{new_year_scene}\n{new_year_wish}"
+    },
+    {
+      "key": "first_drawing",
+      "title": "第一次画画",
+      "category": "funny",
+      "icon": "🎨",
+      "tags": ["第一次", "画画"],
+      "fields": [
+        { "key": "drawing_about", "label": "画了什么", "type": "text" },
+        { "key": "baby_said", "label": "宝宝怎么介绍这幅画", "type": "textarea" }
+      ],
+      "contentTemplate": "宝宝的第一幅大作诞生！\n画的是：{drawing_about}\n{baby_said}"
+    },
+    {
+      "key": "sports_day",
+      "title": "小小运动会",
+      "category": "funny",
+      "icon": "🏅",
+      "tags": ["运动会", "活动"],
+      "fields": [
+        { "key": "sport_event", "label": "参加的项目", "type": "text" },
+        { "key": "sport_moment", "label": "最精彩的瞬间", "type": "textarea" }
+      ],
+      "contentTemplate": "小小运动员上场啦！\n项目：{sport_event}\n{sport_moment}"
+    }
+  ]
+}

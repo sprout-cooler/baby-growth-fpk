@@ -1,0 +1,18 @@
+# 依赖与构建产物
+node_modules/
+dist/
+frontend/dist/
+baby-growth/app/server/
+
+# 本地运行数据与工具
+.devdata/
+.tools/
+.fpk-check/
+
+# 构建输出
+*.fpk
+
+# IDE / 系统文件
+.trae/
+Thumbs.db
+.DS_Store

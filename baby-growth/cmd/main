@@ -1,0 +1,129 @@
+#!/bin/bash
+
+# 宝宝成长记 启停脚本
+# 依赖环境变量：TRIM_APPDEST / TRIM_PKGVAR / TRIM_SERVICE_PORT / TRIM_DATA_SHARE_PATHS / TRIM_TEMP_LOGFILE
+
+LOG_FILE="${TRIM_PKGVAR}/app.log"
+PID_FILE="${TRIM_PKGVAR}/app.pid"
+
+# Node.js 运行时（install_dep_apps=nodejs_v22）
+export PATH=/var/apps/nodejs_v22/target/bin:$PATH
+
+APP_DIR="${TRIM_APPDEST}/server"
+SOCKET_PATH="${TRIM_APPDEST}/app.sock"
+SHARE_PORT="${TRIM_SERVICE_PORT}"
+GATEWAY_PREFIX="/app/baby-growth"
+
+# 从 TRIM_DATA_SHARE_PATHS（冒号分隔）按 basename 匹配 photos/backups 目录
+DATA_DIR=""
+BACKUP_DIR=""
+if [ -n "$TRIM_DATA_SHARE_PATHS" ]; then
+  OLD_IFS="$IFS"
+  IFS=':'
+  for p in $TRIM_DATA_SHARE_PATHS; do
+    base="$(basename "$p")"
+    case "$base" in
+      *photos)  DATA_DIR="$p" ;;
+      *backups) BACKUP_DIR="$p" ;;
+    esac
+  done
+  IFS="$OLD_IFS"
+fi
+
+log_msg() {
+  echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >> "$LOG_FILE"
+}
+
+check_process() {
+  local pid="$1"
+  kill -0 "$pid" 2>/dev/null
+}
+
+status_app() {
+  if [ -f "$PID_FILE" ]; then
+    local pid
+    pid="$(head -n 1 "$PID_FILE" | tr -d '[:space:]')"
+    if [ -n "$pid" ] && check_process "$pid"; then
+      return 0
+    fi
+    rm -f "$PID_FILE"
+  fi
+  return 1
+}
+
+start_app() {
+  if status_app; then
+    return 0
+  fi
+
+  if [ ! -d "$APP_DIR" ]; then
+    echo "App server directory missing: $APP_DIR" > "$TRIM_TEMP_LOGFILE"
+    exit 1
+  fi
+
+  # 数据目录兜底创建（data-share 通常已由系统创建）
+  [ -n "$DATA_DIR" ] && mkdir -p "$DATA_DIR"
+  [ -n "$BACKUP_DIR" ] && mkdir -p "$BACKUP_DIR"
+
+  log_msg "Starting baby-growth (share port: $SHARE_PORT)..."
+  cd "$APP_DIR" || exit 1
+  DATA_DIR="$DATA_DIR" \
+  BACKUP_DIR="$BACKUP_DIR" \
+  GATEWAY_PREFIX="$GATEWAY_PREFIX" \
+  SOCKET_PATH="$SOCKET_PATH" \
+  SHARE_PORT="$SHARE_PORT" \
+    node src/index.js >> "$LOG_FILE" 2>&1 &
+  echo "$!" > "$PID_FILE"
+}
+
+stop_app() {
+  log_msg "Stopping baby-growth..."
+
+  if [ ! -f "$PID_FILE" ]; then
+    rm -f "$SOCKET_PATH"
+    return 0
+  fi
+
+  local pid
+  pid="$(head -n 1 "$PID_FILE" | tr -d '[:space:]')"
+
+  if [ -z "$pid" ] || ! check_process "$pid"; then
+    rm -f "$PID_FILE"
+    rm -f "$SOCKET_PATH"
+    return 0
+  fi
+
+  kill -TERM "$pid" 2>> "$LOG_FILE" || true
+
+  local count=0
+  while check_process "$pid" && [ "$count" -lt 10 ]; do
+    sleep 1
+    count=$((count + 1))
+  done
+
+  if check_process "$pid"; then
+    kill -KILL "$pid" 2>> "$LOG_FILE" || true
+  fi
+
+  rm -f "$PID_FILE"
+  rm -f "$SOCKET_PATH"
+}
+
+case "$1" in
+  start)
+    start_app
+    ;;
+  stop)
+    stop_app
+    ;;
+  status)
+    if status_app; then
+      exit 0
+    fi
+    exit 3
+    ;;
+  *)
+    echo "Unknown command: $1" > "$TRIM_TEMP_LOGFILE"
+    exit 1
+    ;;
+esac

@@ -1,0 +1,14 @@
+{
+  ".url": {
+    "baby-growth.main": {
+      "title": "宝宝成长记",
+      "icon": "images/icon_{0}.png",
+      "type": "iframe",
+      "protocol": "",
+      "gatewayPrefix": "/app/baby-growth",
+      "gatewaySocket": "app.sock",
+      "url": "/app/baby-growth",
+      "allUsers": true
+    }
+  }
+}

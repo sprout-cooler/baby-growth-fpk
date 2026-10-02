@@ -1,0 +1,3 @@
+#!/bin/bash
+# upgrade_init - placeholder (no extra logic required)
+exit 0

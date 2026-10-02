@@ -1,0 +1,213 @@
+/* 宝宝成长记 - 温馨主题：奶油底 + 柔橙 + 柔粉 */
+:root {
+  --bg: #fff8f0;
+  --bg-card: #ffffff;
+  --bg-soft: #fff1e6;
+  --primary: #ff9a62;
+  --primary-light: #ffb88c;
+  --primary-dark: #e8794a;
+  --pink: #f9c8c8;
+  --pink-soft: #fdeaea;
+  --accent: #8fc7c2;
+  --accent-soft: #e3f2f0;
+  --text: #4a3b32;
+  --text-secondary: #9b8578;
+  --text-light: #c4b3a8;
+  --border: #f3e5d8;
+  --danger: #e8756a;
+  --success: #7cb87c;
+  --warning: #f0b355;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 2px 12px rgba(232, 160, 110, 0.12);
+  --shadow-lg: 0 8px 30px rgba(232, 160, 110, 0.18);
+  --sidebar-w: 200px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#app {
+  height: 100vh;
+  overflow: hidden;
+}
+
+a {
+  color: var(--primary-dark);
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 通用按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(255, 154, 98, 0.35);
+}
+.btn-primary:hover {
+  filter: brightness(1.05);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-ghost {
+  background: var(--bg-soft);
+  color: var(--primary-dark);
+}
+.btn-ghost:hover {
+  background: var(--pink-soft);
+}
+.btn-danger-ghost {
+  background: #fdeeec;
+  color: var(--danger);
+}
+.btn-sm {
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+/* 表单 */
+.form-item {
+  margin-bottom: 14px;
+}
+.form-item label {
+  display: block;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+.form-item input,
+.form-item select,
+.form-item textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fffdfa;
+  transition: border-color 0.2s;
+}
+.form-item input:focus,
+.form-item select:focus,
+.form-item textarea:focus {
+  border-color: var(--primary-light);
+  outline: none;
+}
+.form-item textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* 卡片 */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+/* 页面容器 */
+.page {
+  padding: 18px 22px 90px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.page-sub {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+/* 标签 pill */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--bg-soft);
+  color: var(--primary-dark);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .page {
+    padding: 14px 14px 80px;
+  }
+}
+
+/* 打印（成长报告导出） */
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+  .card {
+    box-shadow: none;
+    border: 1px solid #eee;
+    break-inside: avoid;
+  }
+}

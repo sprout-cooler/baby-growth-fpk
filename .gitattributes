@@ -1,0 +1,7 @@
+# 强制文本文件使用 LF 行尾（飞牛 NAS 为 Linux 环境，
+# CRLF 会导致 cmd/ 生命周期脚本执行失败）
+* text=auto eol=lf
+*.fpk binary
+*.png binary
+*.jpg binary
+*.webm binary

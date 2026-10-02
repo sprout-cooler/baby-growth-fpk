@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "source": "基于常见儿童发育里程碑指南整理，仅供家长参考，不构成医学建议"
+  },
+  "groups": [
+    { "key": "0-3", "label": "0-3个月", "minMonth": 0, "maxMonth": 3 },
+    { "key": "4-6", "label": "4-6个月", "minMonth": 4, "maxMonth": 6 },
+    { "key": "7-9", "label": "7-9个月", "minMonth": 7, "maxMonth": 9 },
+    { "key": "10-12", "label": "10-12个月", "minMonth": 10, "maxMonth": 12 },
+    { "key": "13-24", "label": "1-2岁", "minMonth": 13, "maxMonth": 24 },
+    { "key": "25-36", "label": "2-3岁", "minMonth": 25, "maxMonth": 36 }
+  ],
+  "items": [
+    { "key": "head_lift", "month": 1, "domain": "motor_gross", "title": "俯卧抬头", "desc": "俯卧时能抬起头离开床面几秒钟。" },
+    { "key": "eye_tracking", "month": 1, "domain": "cognitive", "title": "追视物体", "desc": "眼睛能跟随缓慢移动的玩具或人脸左右转动。" },
+    { "key": "social_smile", "month": 2, "domain": "social", "title": "对人微笑（社交性微笑）", "desc": "看到熟悉的面孔会微笑，开始与人互动。" },
+    { "key": "cooing", "month": 2, "domain": "language", "title": "发出咕咕声", "desc": "会发出啊、哦等元音声，并用声音回应大人的逗引。" },
+    { "key": "hand_opening", "month": 3, "domain": "motor_fine", "title": "双手张开", "desc": "小手不再一直紧握，会张开手并尝试触碰眼前的物体。" },
+    { "key": "laugh_out", "month": 4, "domain": "social", "title": "出声大笑", "desc": "被逗弄时会咯咯大笑，对大人的逗引有明显回应。" },
+    { "key": "roll_over", "month": 5, "domain": "motor_gross", "title": "翻身", "desc": "能从仰卧翻到俯卧，部分宝宝也能从俯卧翻回仰卧。" },
+    { "key": "reach_grab", "month": 5, "domain": "motor_fine", "title": "伸手抓物", "desc": "会主动伸出双手，准确抓住眼前的玩具。" },
+    { "key": "mouth_objects", "month": 5, "domain": "cognitive", "title": "用嘴探索", "desc": "喜欢把玩具放进嘴里啃咬，是这个阶段正常的探索方式。" },
+    { "key": "babbling", "month": 6, "domain": "language", "title": "咿呀学语", "desc": "能连续发出ba-ba、ma-ma等重复音节，但还没有明确的指代意义。" },
+    { "key": "sit_support", "month": 6, "domain": "motor_gross", "title": "靠坐", "desc": "在有支撑的情况下能短暂坐稳，头部不再明显摇晃。" },
+    { "key": "sit_alone", "month": 8, "domain": "motor_gross", "title": "独坐", "desc": "不需要支撑能独自坐稳，还能转身伸手拿身边的玩具。" },
+    { "key": "respond_name", "month": 8, "domain": "language", "title": "听到名字有反应", "desc": "在宝宝身后叫名字时，会转头寻找声源。" },
+    { "key": "stranger_anxiety", "month": 8, "domain": "social", "title": "认生", "desc": "面对陌生人会紧张、哭泣，往熟悉的大人怀里躲。" },
+    { "key": "pincer_emerge", "month": 9, "domain": "motor_fine", "title": "对指捏取萌芽", "desc": "能用拇指和食指捏起小物件，家长需注意防止误吞。" },
+    { "key": "object_permanence", "month": 9, "domain": "cognitive", "title": "寻找被遮住的玩具", "desc": "玩具被布盖住时，会主动掀开布把它找出来。" },
+    { "key": "crawling", "month": 9, "domain": "motor_gross", "title": "爬行", "desc": "开始手膝爬行，或用匍匐前进、原地打转的方式移动。" },
+    { "key": "wave_bye", "month": 10, "domain": "social", "title": "挥手再见、拍手", "desc": "会模仿大人做出挥手再见、拍手欢迎等社交手势。" },
+    { "key": "pull_stand", "month": 11, "domain": "motor_gross", "title": "扶站与扶走", "desc": "能扶着家具站起来，并沿着沙发等慢慢挪步。" },
+    { "key": "pincer_grasp", "month": 11, "domain": "motor_fine", "title": "熟练捏取", "desc": "能用拇指和食指熟练捏起泡芙粒大小的食物。" },
+    { "key": "container_play", "month": 11, "domain": "cognitive", "title": "容器游戏", "desc": "喜欢把小东西放进容器再倒出来，反复尝试乐此不疲。" },
+    { "key": "first_word", "month": 12, "domain": "language", "title": "第一个有意义的词", "desc": "能有意识地叫baba、mama，或说出其他指代明确的单词。" },
+    { "key": "walk_alone", "month": 15, "domain": "motor_gross", "title": "独立行走", "desc": "能独自稳稳地走上几步，并越走越稳、越走越远。" },
+    { "key": "stack_blocks", "month": 18, "domain": "motor_fine", "title": "搭积木", "desc": "能叠起2-4块积木，并喜欢推倒后重新再搭。" },
+    { "key": "word_explosion", "month": 18, "domain": "language", "title": "词汇量快速增长", "desc": "能说出10个以上的单词，并会用单词表达自己的需求。" },
+    { "key": "pretend_play", "month": 20, "domain": "cognitive", "title": "假装游戏", "desc": "会把积木当电话、拿勺子喂娃娃，出现简单的假装动作。" },
+    { "key": "mirror_self", "month": 22, "domain": "social", "title": "认识镜中的自己", "desc": "照镜子时能认出自己，会指向或触摸镜子里的影像。" },
+    { "key": "two_word_phrase", "month": 24, "domain": "language", "title": "双词句", "desc": "能说出妈妈抱、要喝水等两三个词组成的短句。" },
+    { "key": "run_jump", "month": 30, "domain": "motor_gross", "title": "跑与双脚跳", "desc": "能小跑且不易摔倒，能双脚同时离地跳起。" },
+    { "key": "simple_sentences", "month": 30, "domain": "language", "title": "说简单短句", "desc": "能说出3-5个字的完整短句，表达自己的想法和需求。" },
+    { "key": "count_simple", "month": 33, "domain": "cognitive", "title": "简单数数与比较", "desc": "能跟着从1数到10，初步理解多与少、大与小。" },
+    { "key": "peer_play", "month": 32, "domain": "social", "title": "与同伴一起玩", "desc": "喜欢和小朋友一起玩，开始学习轮流、分享等社交规则。" },
+    { "key": "draw_circle", "month": 34, "domain": "motor_fine", "title": "画圆与涂鸦", "desc": "能握笔画出近似的圆圈和横竖线条，并给画起名字。" }
+  ]
+}
