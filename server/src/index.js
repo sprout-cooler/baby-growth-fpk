@@ -5,6 +5,7 @@ const { loadEnv } = require('./env');
 const { initDatabase, flushSync } = require('./db/database');
 const { gatewayAuth } = require('./middleware/gateway-auth');
 const registerRoutes = require('./routes');
+const { startAutoBackup } = require('./services/auto-backup');
 
 async function main() {
   const env = loadEnv();
@@ -70,6 +71,9 @@ async function main() {
   shareApp.listen(env.sharePort, () => {
     console.log(`[share] listening at http://localhost:${env.sharePort}`);
   });
+
+  // 自动定时备份（每日凌晨打包到 backups 共享目录，保留最近 7 份）
+  startAutoBackup(env);
 
   // 优雅退出：强制落盘
   const shutdown = (signal) => {

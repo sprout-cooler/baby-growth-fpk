@@ -72,6 +72,7 @@ start_app() {
   GATEWAY_PREFIX="$GATEWAY_PREFIX" \
   SOCKET_PATH="$SOCKET_PATH" \
   SHARE_PORT="$SHARE_PORT" \
+  AUTO_BACKUP=1 \
     node src/index.js >> "$LOG_FILE" 2>&1 &
   echo "$!" > "$PID_FILE"
 }

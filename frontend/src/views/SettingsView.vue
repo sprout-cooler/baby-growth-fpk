@@ -168,11 +168,25 @@ async function removeShare(row) {
 
 /* ============ 备份 ============ */
 const backupInfo = ref(null);
+const autoBackup = ref(null);
 const importing = ref(false);
 
 async function loadBackupInfo() {
   const res = await get('/api/backup/info');
   backupInfo.value = res.data;
+  try {
+    const auto = await get('/api/backup/auto');
+    autoBackup.value = auto.data;
+  } catch (e) {
+    autoBackup.value = null;
+  }
+}
+
+/** 自动备份时间友好展示 */
+function formatLast(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
 async function doExport() {
@@ -335,6 +349,17 @@ watch(
           <div class="stat"><b>{{ backupInfo.counts.photos }}</b><span>照片</span></div>
           <div class="stat"><b>{{ backupInfo.counts.growth }}</b><span>测量</span></div>
           <div class="stat"><b>{{ fileSize(backupInfo.mediaSize) }}</b><span>媒体体积</span></div>
+        </div>
+        <div v-if="autoBackup" class="auto-backup-info">
+          <template v-if="autoBackup.enabled">
+            <span class="pill on">⏰ 自动备份已开启</span>
+            <span>每日 {{ String(autoBackup.hour).padStart(2, '0') }}:00 自动打包到 backups 共享目录 · 保留最近 {{ autoBackup.keep }} 份</span>
+            <span v-if="autoBackup.last">上次：{{ formatLast(autoBackup.last.at) }}</span>
+          </template>
+          <template v-else>
+            <span class="pill off">自动备份未开启</span>
+            <span>请在应用设置中配置 AUTO_BACKUP 环境变量后重启应用</span>
+          </template>
         </div>
         <div class="backup-actions">
           <button class="btn btn-primary" @click="doExport">⬇️ 导出备份（zip）</button>
@@ -567,6 +592,26 @@ watch(
   gap: 12px;
   margin-bottom: 10px;
   flex-wrap: wrap;
+}
+.auto-backup-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-secondary);
+  background: var(--bg-soft);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  margin-bottom: 12px;
+}
+.auto-backup-info .pill.on {
+  background: #e8f5e4;
+  color: var(--success);
+}
+.auto-backup-info .pill.off {
+  background: #fdeeec;
+  color: var(--danger);
 }
 .warn {
   font-size: 12.5px;

@@ -4,17 +4,25 @@ const path = require('path');
 const multer = require('multer');
 const os = require('os');
 const AdmZip = require('adm-zip');
-const { all, get, exportDb, flushSync, replaceDb } = require('../db/database');
+const { all, get, flushSync, replaceDb } = require('../db/database');
 const { dirSize, dirCount } = require('../services/file-storage');
+const { createBackupZip } = require('../services/backup-service');
+const { getAutoBackupStatus } = require('../services/auto-backup');
 
 /**
  * 备份与恢复：
  * 导出 = baby.db + photos/（含缩略图、录音、头像）+ meta.json → zip（落 backups 共享目录）
  * 导入 = 上传 zip → 校验 → 旧数据自动留副本 → 替换 db 与媒体文件
+ * 自动备份状态见 /auto；调度逻辑在 services/auto-backup.js
  */
 module.exports = (env) => {
   const router = express.Router();
   const upload = multer({ dest: os.tmpdir(), limits: { fileSize: 2 * 1024 * 1024 * 1024 } });
+
+  // 自动备份状态（设置页展示）
+  router.get('/auto', (req, res) => {
+    res.json({ code: 0, msg: '', data: getAutoBackupStatus(env) });
+  });
 
   // 备份信息
   router.get('/info', (req, res) => {
@@ -39,30 +47,7 @@ module.exports = (env) => {
 
   // 导出备份 zip
   router.get('/export', (req, res) => {
-    flushSync();
-    const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
-    const zipName = `baby-growth-backup-${stamp}.zip`;
-    const zipPath = path.join(env.backupDir, zipName);
-
-    const zip = new AdmZip();
-    zip.addFile('baby.db', exportDb());
-    zip.addFile(
-      'meta.json',
-      Buffer.from(
-        JSON.stringify({ app: 'baby-growth', exportedAt: new Date().toISOString(), version: 1 }, null, 2)
-      )
-    );
-    // 媒体目录打包
-    if (fs.existsSync(env.dataDir)) {
-      for (const name of fs.readdirSync(env.dataDir)) {
-        const full = path.join(env.dataDir, name);
-        const st = fs.statSync(full);
-        if (st.isFile()) {
-          zip.addLocalFile(full, 'media', name);
-        }
-      }
-    }
-    zip.writeZip(zipPath);
+    const { zipPath, zipName } = createBackupZip(env, 'baby-growth-backup');
     res.setHeader('Content-Type', 'application/zip');
     res.setHeader('Content-Disposition', `attachment; filename="${zipName}"`);
     fs.createReadStream(zipPath).pipe(res);
