@@ -11,6 +11,7 @@
     "dev:backend": "npm --workspace server run dev",
     "build:frontend": "npm --workspace frontend run build",
     "start": "node scripts/build-combined.js --serve",
-    "build": "node scripts/build-combined.js"
+    "build": "node scripts/build-combined.js",
+    "test": "npm --workspace server run test && npm --workspace frontend run test"
   }
 }

@@ -24,11 +24,14 @@ function makeFilename(originalName, prefix = '') {
   return `${prefix}${id}${ext}`;
 }
 
-/** 安全拼接目录内的文件路径（拒绝路径穿越） */
+/** 安全拼接目录内的文件路径（拒绝路径穿越、子目录逃逸、空名）。
+ *  统一 path.resolve 后按分隔符比较，兼容 POSIX/Windows 混合斜杠输入。 */
 function safePath(baseDir, filename) {
-  const name = path.basename(String(filename));
-  const full = path.join(baseDir, name);
-  if (!full.startsWith(baseDir)) return null;
+  const name = path.basename(String(filename || ''));
+  if (!name || name === '.' || name === '..') return null;
+  const base = path.resolve(baseDir);
+  const full = path.resolve(base, name);
+  if (full !== base && !full.startsWith(base + path.sep)) return null;
   return full;
 }
 

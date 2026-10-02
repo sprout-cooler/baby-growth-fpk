@@ -74,7 +74,9 @@ function exportDb() {
   return Buffer.from(db.export());
 }
 
-/** 原子落盘：写临时文件后 rename 替换 */
+/** 原子落盘：写临时文件后 rename 替换。
+ *  注意：sql.js 的 export() 会重置连接的 PRAGMA foreign_keys，落盘后必须重新开启，
+ *  否则后续的级联删除（children→events/photos 等）静默失效。 */
 function persist() {
   if (!dbFile) return;
   const data = exportDb();
@@ -82,6 +84,7 @@ function persist() {
   fs.writeFileSync(tmp, data);
   fs.renameSync(tmp, dbFile);
   dirty = false;
+  db.run('PRAGMA foreign_keys = ON;');
 }
 
 /** 立即同步落盘（应用停止、导入恢复、备份导出前调用） */
