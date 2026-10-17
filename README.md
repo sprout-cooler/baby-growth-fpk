@@ -19,7 +19,7 @@
 
 ## 安装
 
-1. 下载 Releases 中的 `baby-growth.fpk`（或自行构建，见下文）
+1. 下载 `releases/` 目录下的版本化安装包（命名 `<appname>_<version>_<platform>_<日期>.fpk`，如 `baby-growth_0.2.0_all_20261003.fpk`；或自行构建，见下文）
 2. 飞牛 fnOS 应用中心 → 手动安装 → 选择 fpk 文件
 3. 需要运行时依赖：`nodejs_v22`（应用中心安装）
 4. 安装后从桌面打开「宝宝成长记」，先在设置中创建宝宝档案
@@ -29,7 +29,24 @@
 ```bash
 npm install          # 安装依赖（Node 22+）
 npm test             # 单元测试（39 项）
-npm run build        # 构建并打包 fpk（需 fnpack）
+npm run build        # 构建 + 打包（需 .tools/fnpack）
+```
+
+### 打包产物规则（强制）
+
+- **每次打包自动递增 `manifest.version`**，绝不复用同一版本号重复出包
+- **所有 fpk 产物只落在本项目 `releases/`**：`.fpk`、`appdir/`、`output/`、解包目录、临时 `*.tgz` 都不得散落到项目根、包目录、`dist/`、`build/` 或用户主目录
+- 归档命名 `<appname>_<version>_<platform>_<YYYYMMDD>[_n].fpk`，**只新增不覆盖**
+- 每次构建向 `releases/build-log.json` 追加一条记录（时间/版本/平台/文件名/commit/备注）
+- 版本化 fpk 与构建记录**必须提交 Git 留档**（`.gitignore` 已放行 `releases/`），发版时一并 `git add releases/` 提交并推送
+- 打包前先跑门禁：`python3 scripts/check_fpk_package.py baby-growth`
+
+直接调用打包脚本（可指定版本段与备注）：
+
+```bash
+node scripts/build-fpk.js                 # patch 递增
+node scripts/build-fpk.js --bump minor    # minor 递增
+node scripts/build-fpk.js --tag --note "M0-M3 全量落地"
 ```
 
 ## 数据与隐私

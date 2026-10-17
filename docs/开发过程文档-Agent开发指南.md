@@ -137,8 +137,11 @@ npm run build =
   ④ dist 内 npm install --omit=dev   ← 关键：全纯 JS 依赖，产物跨架构
   ⑤ 拷入 baby-growth/app/server/
   ⑥ normalize-encoding.js（UTF-8 无 BOM + LF 规范化）← 防复发固化
-  ⑦ fnpack build → .fpk
+  ⑦ build-fpk.js：自动递增 manifest.version → fnpack build
+     → 版本化归档到 releases/（不留残骸）→ 写 build-log.json
 ```
+
+> **打包产物规则（fnos-app-sync-expert 金标准 A1/A3，强制）**：每次打包自动递增版本号，绝不复用版本号重复出包；所有 `.fpk` 与构建中间产物（`appdir/`、`output/`、解包目录、临时 `*.tgz`）**只能落在本项目 `releases/`**，不得散落到项目根、包目录、`dist/`、`build/` 或用户主目录；归档按 `<appname>_<version>_<platform>_<YYYYMMDD>[_n].fpk` 命名且**只新增不覆盖**；每次构建追加 `releases/build-log.json`；版本化包必须提交 Git 留档。打包前先跑 `python3 scripts/check_fpk_package.py baby-growth`。
 
 **核心决策**：凡是有原生二进制的依赖（better-sqlite3、sharp）一律用纯 JS/WASM 替代（sql.js、前端 canvas 生成缩略图），否则 Windows 上 `npm install` 装入的 win-x64 产物在 NAS（linux x86/arm）上必挂。验证手段：`tar -tzf app.tgz | grep .node` 应为 0。
 

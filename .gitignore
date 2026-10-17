@@ -10,7 +10,20 @@ baby-growth/app/server/
 .fpk-check/
 
 # 构建输出
+# fpk 构建产物默认不入库，但 releases/ 下的「版本化发布包」与构建记录必须放行
+# 并提交留档（盘上不覆盖、git 里也留档），详见 scripts/build-fpk.js 文件头约定
 *.fpk
+!releases/
+!releases/**/*.fpk
+!releases/build-log.json
+
+# fpk 打包中间产物（只允许出现在 releases/ 下）
+appdir/
+output/
+build/
+dist-archive/
+*.unpacked/
+*.tgz
 
 # IDE / 系统文件
 .trae/

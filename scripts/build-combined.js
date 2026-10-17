@@ -5,10 +5,10 @@
  * 3. 生成 combined package.json（仅生产依赖）
  * 4. dist 内 npm install --omit=dev（全部依赖纯 JS，产物跨架构可跑 NAS x86/arm）
  * 5. 拷入 baby-growth/app/server/
- * 6. fnpack build（--fpk-only 时跳过 fnpack，仅组装）
+ * 6. 打包：转交 scripts/build-fpk.js（自动递增版本号 + 版本化归档到 releases/）
  *
  * 用法：
- *   node scripts/build-combined.js            # 完整构建并出 fpk
+ *   node scripts/build-combined.js            # 完整构建并出 fpk（归档到 releases/）
  *   node scripts/build-combined.js --no-fpk   # 仅组装到 baby-growth/app/server
  *   node scripts/build-combined.js --serve    # 构建后本地起服务（模拟 NAS 环境）
  */
@@ -109,13 +109,17 @@ async function main() {
 
   if (args.has('--no-fpk')) return;
 
-  const fnpack = process.env.FNPACK_PATH || 'fnpack';
+  // 打包交给 scripts/build-fpk.js（fnos-app-sync-expert 金标准 A1/A3）：
+  //   自动递增 manifest.version → fnpack build → 移动归档到 releases/（不留残骸）
+  //   → 写 build-log.json。绝不在这里自己 fnpack build + 手工 cp，那会绕过
+  //   版本递增并在项目根留下散落的 .fpk。
+  // 前置的 dist 组装 / npm install / 编码归一化仍由本脚本负责。
   try {
-    run(`${fnpack} build --directory ${packDir}`, root);
-    console.log('\n✅ 已生成 baby-growth.fpk');
+    run(`node ${path.join(__dirname, 'build-fpk.js')}`, root);
+    console.log('\n✅ 打包完成 → releases/（版本化归档，产物不留在项目根）');
   } catch (e) {
-    console.error('\n⚠️ fnpack 不可用或打包失败：请安装 fnpack 后重试，或在设备上打包。');
-    console.error('   （组装产物已就绪：baby-growth/app/server）');
+    console.error('\n⚠️ 打包失败：请检查 .tools/fnpack 是否就绪后重试。');
+    console.error('   （组装产物已就绪：baby-growth/app/server，可先用 --no-fpk 产出）');
     if (!args.has('--serve')) process.exitCode = 2;
   }
 

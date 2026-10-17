@@ -1,0 +1,11 @@
+[
+  {
+    "ts": "2026-10-03T00:00:00.000Z",
+    "appname": "baby-growth",
+    "version": "0.2.0",
+    "platform": "all",
+    "fpk": "baby-growth_0.2.0_all_20261003.fpk",
+    "commit": null,
+    "note": "历史包补录：原为项目根目录下的 baby-growth.fpk（未入库），迁移到 releases/ 并按 <appname>_<version>_<platform>_<YYYYMMDD> 规范命名"
+  }
+]
