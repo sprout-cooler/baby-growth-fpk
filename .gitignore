@@ -8,6 +8,8 @@ baby-growth/app/server/
 .devdata/
 .tools/
 .fpk-check/
+__pycache__/
+*.pyc
 
 # 构建输出
 # fpk 构建产物默认不入库，但 releases/ 下的「版本化发布包」与构建记录必须放行
