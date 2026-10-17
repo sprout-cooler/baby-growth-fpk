@@ -3,7 +3,12 @@ version=0.2.0
 display_name=宝宝成长记
 desc=面向多子女家庭的宝宝成长记录应用。记录成长时间轴、管理照片相册、跟踪身高体重曲线、里程碑提醒、语音记录、成长报告与亲友分享。数据全部保存在本地 NAS。
 maintainer=Baby Growth Team
+distributor=Baby Growth Team
+
+; 对外身份字段：应用中心上架审核会实际抓取这三个地址，不可留占位符
+; 仓库地址见 README.md「关于与仓库地址」
 maintainer_url=https://blog.kwink.cn
+distributor_url=https://blog.kwink.cn
 source=thirdparty
 platform=all
 desktop_uidir=ui

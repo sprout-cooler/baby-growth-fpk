@@ -17,6 +17,14 @@
 - ⏰ **自动备份**：每日凌晨自动打包数据库与媒体到共享目录，保留最近 7 份
 - 👶 **多子女空间**：独立档案，顶栏一键切换
 
+## 关于与仓库地址
+
+| 项目 | 用途 | 地址 |
+|---|---|---|
+| 官网 | 项目对外主页 | <https://blog.kwink.cn> |
+| Gitee 仓库 | 主远端（`origin`） | <https://gitee.com/cool_fashion_palace_2514978304/baby-growth-fpk> |
+| GitCode 仓库 | 镜像远端（`gitcode`） | <https://gitcode.com/qq_38832318/baby-growth-fpk> |
+
 ## 安装
 
 1. 下载 `releases/` 目录下的版本化安装包（命名 `<appname>_<version>_<platform>_<日期>.fpk`，如 `baby-growth_0.2.0_all_20261003.fpk`；或自行构建，见下文）
