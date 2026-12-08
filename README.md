@@ -19,11 +19,11 @@
 
 ## 关于与仓库地址
 
-| 项目 | 用途 | 地址 |
-|---|---|---|
-| 官网 | 项目对外主页 | <https://blog.kwink.cn> |
-| Gitee 仓库 | 主远端（`origin`） | <https://gitee.com/cool_fashion_palace_2514978304/baby-growth-fpk> |
-| GitCode 仓库 | 镜像远端（`gitcode`） | <https://gitcode.com/qq_38832318/baby-growth-fpk> |
+| 项目         | 用途              | 地址                                                                 |
+| ---------- | --------------- | ------------------------------------------------------------------ |
+| 官网         | 项目对外主页          | <https://blog.kwink.cn>                                            |
+| Gitee 仓库   | 主远端（`origin`）   | <https://gitee.com/cool_fashion_palace_2514978304/baby-growth-fpk> |
+| GitCode 仓库 | 镜像远端（`gitcode`） | <https://gitcode.com/qq_38832318/baby-growth-fpk>                  |
 
 ## 安装
 

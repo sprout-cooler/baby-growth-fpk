@@ -1,5 +1,5 @@
 appname=baby-growth
-version=0.2.0
+version=0.2.2
 display_name=宝宝成长记
 desc=面向多子女家庭的宝宝成长记录应用。记录成长时间轴、管理照片相册、跟踪身高体重曲线、里程碑提醒、语音记录、成长报告与亲友分享。数据全部保存在本地 NAS。
 maintainer=Baby Growth Team

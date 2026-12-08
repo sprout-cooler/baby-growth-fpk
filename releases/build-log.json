@@ -7,5 +7,23 @@
     "fpk": "baby-growth_0.2.0_all_20261003.fpk",
     "commit": null,
     "note": "历史包补录：原为项目根目录下的 baby-growth.fpk（未入库），迁移到 releases/ 并按 <appname>_<version>_<platform>_<YYYYMMDD> 规范命名"
+  },
+  {
+    "ts": "2026-12-03T12:35:36.934Z",
+    "appname": "baby-growth",
+    "version": "0.2.1",
+    "platform": "all",
+    "fpk": "baby-growth_0.2.1_all_20261203.fpk",
+    "commit": "b509aa0",
+    "note": ""
+  },
+  {
+    "ts": "2026-12-07T08:38:26.004Z",
+    "appname": "baby-growth",
+    "version": "0.2.2",
+    "platform": "all",
+    "fpk": "baby-growth_0.2.2_all_20261207.fpk",
+    "commit": "b509aa0",
+    "note": "新增仓库入口按钮：点击跳转 Gitee 主仓库，被拦截时弹窗供复制"
   }
 ]
