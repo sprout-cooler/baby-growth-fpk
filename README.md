@@ -25,6 +25,17 @@
 | Gitee 仓库   | 主远端（`origin`）   | <https://gitee.com/cool_fashion_palace_2514978304/baby-growth-fpk> |
 | GitCode 仓库 | 镜像远端（`gitcode`） | <https://gitcode.com/qq_38832318/baby-growth-fpk>                  |
 
+
+## 更新说明
+
+| 版本 | 日期 | 变更要点 |
+|---|---|---|
+| 0.2.2 | 2026-12-07 | 新增仓库入口按钮：点击跳转 Gitee 主仓库，被拦截时弹窗供复制 |
+| 0.2.1 | 2026-12-03 | 补录 `releases/` 版本化归档与 build-log 构建记录机制 |
+| 0.2.0 | 2026-10-03 | 新增自动定时备份（每日凌晨自动打包到备份目录，保留最近 7 份，错过时段启动补偿）；修复删除子女时记录未级联删除的问题 |
+
+> 完整发版清单见 `releases/build-log.json`；`manifest` 的 `changelog` 字段与本表保持一致。
+
 ## 安装
 
 1. 下载 `releases/` 目录下的版本化安装包（命名 `<appname>_<version>_<platform>_<日期>.fpk`，如 `baby-growth_0.2.0_all_20261003.fpk`；或自行构建，见下文）
