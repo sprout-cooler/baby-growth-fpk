@@ -17,6 +17,8 @@ __pycache__/
 *.fpk
 !releases/
 !releases/**/*.fpk
+!releases/**/*.zip
+!releases/**/*.tar
 !releases/build-log.json
 
 # fpk 打包中间产物（只允许出现在 releases/ 下）
