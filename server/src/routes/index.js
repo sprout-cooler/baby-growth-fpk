@@ -1,3 +1,5 @@
+const { createUpdateCheckHandler } = require('../services/update-check');
+
 /** 路由注册汇总：同时挂根路径与网关前缀（网关转发保留完整路径） */
 function registerRoutes(app, env, opts) {
   const prefixes = ['/'];
@@ -6,11 +8,15 @@ function registerRoutes(app, env, opts) {
     prefixes.push(env.gatewayPrefix.replace(/\/$/, ''));
   }
 
+  const updateCheck = createUpdateCheckHandler(env);
+
   for (const prefix of prefixes) {
     const p = prefix.replace(/\/$/, ''); // '/' → ''，避免 //api 双斜杠
     app.get(p + '/api/health', (req, res) => {
       res.json({ code: 0, msg: 'ok', data: { app: env.appName, version: env.appVersion, ts: Date.now() } });
     });
+    // 检查更新：服务端代理 Gitee 发行版（永远 200，取不到就是 ok:false）
+    app.get(p + '/api/update-check', updateCheck);
 
     if (opts.share) {
       app.use(p + '/api/share', require('./share-public')(env));

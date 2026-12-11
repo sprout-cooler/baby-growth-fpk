@@ -25,5 +25,14 @@
     "fpk": "baby-growth_0.2.2_all_20261207.fpk",
     "commit": "b509aa0",
     "note": "新增仓库入口按钮：点击跳转 Gitee 主仓库，被拦截时弹窗供复制"
+  },
+  {
+    "ts": "2026-12-11T21:32:37.294Z",
+    "appname": "baby-growth",
+    "version": "0.2.3",
+    "platform": "all",
+    "fpk": "baby-growth_0.2.3_all_20261211.fpk",
+    "commit": "0335077",
+    "note": ""
   }
 ]

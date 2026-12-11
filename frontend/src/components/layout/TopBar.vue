@@ -10,6 +10,8 @@ const store = useChildrenStore();
     <div class="topbar-brand">
       <span class="brand-icon">👶</span>
       <span class="brand-name">宝宝成长记</span>
+      <!-- 版本徽章挂载点：由 public/fn-app-chrome.js 从 /api/health 读到版本后填入 -->
+      <span class="fn-ver-badge" data-fn-version></span>
     </div>
     <ChildSwitcher />
   </header>

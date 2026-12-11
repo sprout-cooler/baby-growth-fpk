@@ -115,7 +115,7 @@ async function main() {
   //   版本递增并在项目根留下散落的 .fpk。
   // 前置的 dist 组装 / npm install / 编码归一化仍由本脚本负责。
   try {
-    run(`node ${path.join(__dirname, 'build-fpk.js')}`, root);
+    run(`node ${path.join(__dirname, 'build-fpk.js')} baby-growth`, root);
     console.log('\n✅ 打包完成 → releases/（版本化归档，产物不留在项目根）');
   } catch (e) {
     console.error('\n⚠️ 打包失败：请检查 .tools/fnpack 是否就绪后重试。');

@@ -282,6 +282,37 @@ function setManifestVersion(manifestPath, target) {
 }
 
 /**
+ * 版本号多处声明必须同步（AGENTS.md §1.5）：manifest.version 是唯一事实来源，
+ * 打包时把它同步写入项目根 / server / frontend 三份 package.json，
+ * 避免出现「manifest 已是 0.2.3、package.json 还写着 0.1.0」的漂移。
+ * 只改 version 字段，其余字段与格式（两空格缩进 + 行尾换行）保持原样。
+ */
+function syncPackageVersions(packDir, version) {
+  const projectRoot = resolveProjectRoot(packDir);
+  const targets = ['package.json', path.join('server', 'package.json'), path.join('frontend', 'package.json')];
+  const synced = [];
+  for (const rel of targets) {
+    const file = path.join(projectRoot, rel);
+    if (!fs.existsSync(file)) continue;
+    let pkg;
+    try {
+      pkg = JSON.parse(fs.readFileSync(file, 'utf8'));
+    } catch {
+      console.warn(`⚠️  跳过无法解析的 ${rel}（不是合法 JSON）`);
+      continue;
+    }
+    if (pkg.version === version) continue;
+    pkg.version = version;
+    fs.writeFileSync(file, `${JSON.stringify(pkg, null, 2)}\n`);
+    synced.push(`${rel}: ${version}`);
+  }
+  if (synced.length) {
+    console.log('🔖 已把 manifest 版本号同步写入 package.json（多处声明不许漂移）：');
+    for (const s of synced) console.log(`   - ${s}`);
+  }
+}
+
+/**
  * 版本化归档：把产物「移动」到 ../releases/，文件名带版本+平台+日期+序号，
  * 绝不覆盖旧版，也不留残骸。返回最终写出的归档路径，供构建记录引用。
  *
@@ -502,6 +533,7 @@ function build(packDir, opts) {
   // 1c) 校验通过，写回 manifest —— 每个 fpk 都带唯一新版本
   writeManifestVersion(manifestPath, bump.newV);
   console.log(`🔖 版本号 ${bump.oldV} → ${bump.newV}（已写回 manifest，禁止复用旧版本号）`);
+  syncPackageVersions(dir, bump.newV);
 
   // 2) 用便携 fnpack 打包
   const fnpack = requireFnpack();
