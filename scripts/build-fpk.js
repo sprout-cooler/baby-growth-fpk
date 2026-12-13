@@ -287,6 +287,17 @@ function setManifestVersion(manifestPath, target) {
  * 避免出现「manifest 已是 0.2.3、package.json 还写着 0.1.0」的漂移。
  * 只改 version 字段，其余字段与格式（两空格缩进 + 行尾换行）保持原样。
  */
+/**
+ * 构建时注入版本号：把 manifest 版本写进包内 server/version.json。
+ * 运行期 env.js 读它作为 TRIM_APPVER 缺失时的兜底 —— 不再在代码里写死 0.1.0。
+ */
+function injectAppVersion(packDir, version) {
+  const target = path.join(packDir, "app", "server", "version.json");
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, JSON.stringify({ version }, null, 2) + "\n");
+  console.log(`📌 已注入构建版本号 ${version} → ${path.relative(process.cwd(), target)}`);
+}
+
 function syncPackageVersions(packDir, version) {
   const projectRoot = resolveProjectRoot(packDir);
   const targets = ['package.json', path.join('server', 'package.json'), path.join('frontend', 'package.json')];
@@ -534,6 +545,7 @@ function build(packDir, opts) {
   writeManifestVersion(manifestPath, bump.newV);
   console.log(`🔖 版本号 ${bump.oldV} → ${bump.newV}（已写回 manifest，禁止复用旧版本号）`);
   syncPackageVersions(dir, bump.newV);
+  injectAppVersion(dir, bump.newV);
 
   // 2) 用便携 fnpack 打包
   const fnpack = requireFnpack();

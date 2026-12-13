@@ -6,6 +6,25 @@ const fs = require('fs');
  * NAS 上由 cmd/main 注入 TRIM_* 与 DATA_DIR/BACKUP_DIR/SOCKET_PATH/SHARE_PORT；
  * 本地开发使用默认值（PORT=5001，数据写入项目 .devdata）。
  */
+/**
+ * 版本号来源优先级：TRIM_APPVER（NAS 注入） > 构建注入的 version.json > server/package.json。
+ * 源码直接跑时没有注入文件，回落到 package.json —— 任何情况下都不再写死版本号。
+ */
+function resolveAppVersion() {
+  if (process.env.TRIM_APPVER) return process.env.TRIM_APPVER;
+  try {
+    const injected = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'version.json'), 'utf8'));
+    if (injected && injected.version) return String(injected.version);
+  } catch {
+    /* 没有注入文件属正常情况（源码直跑），继续回落 */
+  }
+  try {
+    return require('../package.json').version || '0.0.0';
+  } catch {
+    return '0.0.0';
+  }
+}
+
 function loadEnv() {
   const root = path.join(__dirname, '..');
   const devData = path.join(root, '..', '.devdata');
@@ -37,7 +56,7 @@ function loadEnv() {
 
   return {
     appName: process.env.TRIM_APPNAME || 'baby-growth',
-    appVersion: process.env.TRIM_APPVER || '0.1.0',
+    appVersion: resolveAppVersion(),
     // 网关 Socket 路径：存在则监听 Unix Socket（NAS 模式）
     socketPath: process.env.SOCKET_PATH || '',
     // 本地开发端口

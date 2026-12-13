@@ -43,5 +43,14 @@
     "fpk": "baby-growth_0.2.4_all_20261211.fpk",
     "commit": "a7e6b12",
     "note": ""
+  },
+  {
+    "ts": "2026-12-13T03:09:20.906Z",
+    "appname": "baby-growth",
+    "version": "0.2.5",
+    "platform": "all",
+    "fpk": "baby-growth_0.2.5_all_20261213.fpk",
+    "commit": "f74cd9f",
+    "note": ""
   }
 ]
