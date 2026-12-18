@@ -10,7 +10,7 @@ const { EventEmitter } = require('events');
  *
  * 打桩只停在网络层：替换 https.get，不改被测函数的签名与结构。
  */
-const { checkUpdate, RELEASE_URL } = require('../src/services/update-check');
+const { checkUpdate, compareVersions, RELEASE_URL } = require('../src/services/update-check');
 
 /** 假 ClientRequest：只实现被测代码用到的 setTimeout / on / destroy */
 function fakeRequest() {
@@ -141,5 +141,72 @@ describe('checkUpdate 正向对照：有 tag_name 时正常计算 hasUpdate', ()
     assert.strictEqual(r.notes, '修复若干问题');
     assert.strictEqual(r.publishedAt, '2026-12-01T00:00:00Z');
     assert.strictEqual(r.releaseUrl, RELEASE_URL);
+  });
+});
+
+/** 兜底：固定 ms 内必须 settle，用来把「Promise 永挂」暴露成失败而不是把测试跑挂 */
+function settleWithin(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error(`Promise 在 ${ms}ms 内没有 settle（疑似悬挂）`)), ms)),
+  ]);
+}
+
+describe('响应体异常：中途断连 / 超上限都必须快速降级，不能悬挂', () => {
+  test("响应体中途被上游复位（res 'error'）→ ok:false / network，且立即 settle", async (t) => {
+    let fakeReq = null;
+    t.mock.method(https, 'get', (url, options, cb) => {
+      const req = fakeRequest();
+      fakeReq = req;
+      const res = fakeResponse(200);
+      cb(res);
+      setImmediate(() => res.emit('error', new Error('aborted')));
+      return req;
+    });
+
+    const r = await settleWithin(checkUpdate('0.2.4'), 1000);
+
+    assert.strictEqual(r.ok, false);
+    assert.strictEqual(r.reason, 'network');
+    assert.ok(fakeReq, '应实际发起一次请求');
+  });
+
+  test('响应体超过上限 → ok:false / network（req 被销毁，不做无上限缓冲）', async (t) => {
+    let fakeReq = null;
+    t.mock.method(https, 'get', (url, options, cb) => {
+      const req = fakeRequest();
+      fakeReq = req;
+      const res = fakeResponse(200);
+      cb(res);
+      setImmediate(() => res.emit('data', 'x'.repeat(600 * 1024)));
+      return req;
+    });
+
+    const r = await settleWithin(checkUpdate('0.2.4'), 1000);
+
+    assert.strictEqual(r.ok, false);
+    assert.strictEqual(r.reason, 'network');
+    assert.strictEqual(fakeReq.destroyed, true, '超过上限必须 destroy 请求，不能继续累积响应体');
+  });
+});
+
+describe('compareVersions 边界（按数字段比较，不是字符串比较）', () => {
+  test('1.0.10 > 1.0.9', () => {
+    assert.strictEqual(compareVersions('1.0.10', '1.0.9'), 1);
+    assert.strictEqual(compareVersions('1.0.9', '1.0.10'), -1);
+  });
+
+  test('段数不同按缺省 0 补齐：0.2 == 0.2.0', () => {
+    assert.strictEqual(compareVersions('0.2', '0.2.0'), 0);
+  });
+
+  test('v 前缀与空白不影响结果', () => {
+    assert.strictEqual(compareVersions(' v1.2.3 ', '1.2.3'), 0);
+    assert.strictEqual(compareVersions('V2.0.0', '1.9.9'), 1);
+  });
+
+  test('无法解析的一侧不误判为「有更新」', () => {
+    assert.strictEqual(compareVersions('', '1.0.0'), 0);
+    assert.strictEqual(compareVersions('weird', '1.0.0'), 0);
   });
 });
